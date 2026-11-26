@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Resume Analyser | Intelligent Career & Recruitment Evaluation</title>
+  <script>try{var t=localStorage.getItem("rp-theme")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark");document.documentElement.dataset.theme=t;var a=localStorage.getItem("rp-accent");if(a)document.documentElement.dataset.accent=a}catch(e){}</script>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <!-- PDF.js CDN for client-side PDF text extraction -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+</head>
+<body>
+  <div id="loader"><div class="loader-ring"></div><p>ResumePulse</p></div>
+  <div id="progress"></div>
+  <div class="orbs"><i></i><i></i><i></i></div>
+  <div id="cursorGlow"></div>
+  <button id="toTop" aria-label="Back to top">↑</button>
+  <!-- Top Navigation Bar -->
+  <nav class="navbar">
+    <div class="nav-inner">
+      <div class="brand">
+        <span class="brand-badge">AI</span>
+        <span>Resume<span class="gradient-text">Pulse</span></span>
+      </div>
+      <div class="nav-links">
+        <a href="#features">Capabilities</a>
+        <a href="#analyser">Analyser Tool</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#architecture">How It Works</a>
+      </div>
+      <div class="nav-tools">
+        <div class="accents" role="group" aria-label="Accent colour">
+          <button data-accent="ocean" class="dot d-ocean" aria-label="Ocean"></button>
+          <button data-accent="emerald" class="dot d-emerald" aria-label="Emerald"></button>
+          <button data-accent="rose" class="dot d-rose" aria-label="Rose"></button>
+          <button data-accent="amber" class="dot d-amber" aria-label="Amber"></button>
+        </div>
+        <button id="themeToggle" class="theme-toggle" aria-label="Switch between night and light theme"><span class="sun">☀️</span><span class="moon">🌙</span><i class="knob"></i></button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Banner with Embedded Vector Illustration & Stats -->
+  <header class="hero">
+    <div class="hero-glow"></div>
+    <div class="container hero-grid">
+      <div class="hero-text reveal">
+        <span class="pill-tag">✨ Next-Gen NLP & ATS Screening Engine</span>
+        <h1>Optimize Your Resume with <span class="gradient-text" id="rotator">AI Precision</span></h1>
+        <p>
+          Instantly parse resumes, evaluate semantic alignment against target job descriptions,
+          uncover missing technical competencies, and receive tailored ATS readiness insights.
+        </p>
+        <div class="hero-actions">
+          <a href="#analyser" class="btn-primary">Start Free Analysis ↓</a>
+          <button type="button" class="btn-glass" onclick="quickDemo()">Try Live Demo</button>
+        </div>
+        <div class="hero-stats">
+          <div class="stat-item">
+            <strong>30+</strong>
+            <span>Core Tech Skills</span>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat-item">
+            <strong>Cosine NLP</strong>
+            <span>Semantic Scoring</span>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat-item">
+            <strong>100% Local</strong>
+            <span>Privacy-First Parsing</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Custom High-Detail SVG Illustration Card (Zero broken external image dependencies) -->
+      <div class="hero-visual reveal">
+        <div class="visual-card float-anim">
+          <svg viewBox="0 0 460 340" class="hero-svg" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="cardGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#1e293b" />
+                <stop offset="100%" stop-color="#0f172a" />
+              </linearGradient>
+              <linearGradient id="accentGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#38bdf8" />
+                <stop offset="50%" stop-color="#818cf8" />
+                <stop offset="100%" stop-color="#c084fc" />
+              </linearGradient>
+              <linearGradient id="greenGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#34d399" />
+                <stop offset="100%" stop-color="#10b981" />
+              </linearGradient>
+            </defs>
+            <!-- Background Document Frame -->
+            <rect x="20" y="20" width="280" height="300" rx="18" fill="url(#cardGrad)" stroke="#334155" stroke-width="2" />
+            <!-- Avatar & Header Bars -->
+            <circle cx="65" cy="65" r="22" fill="url(#accentGrad)" opacity="0.9" />
+            <circle cx="65" cy="59" r="7" fill="#0f172a" />
+            <path d="M51 77 C54 69, 76 69, 79 77" fill="#0f172a" />
+            <rect x="102" y="50" width="130" height="12" rx="6" fill="#f8fafc" />
+            <rect x="102" y="70" width="90" height="8" rx="4" fill="#94a3b8" />
+
+            <!-- Resume Content Lines -->
+            <rect x="42" y="110" width="80" height="8" rx="4" fill="#38bdf8" />
+            <rect x="42" y="128" width="230" height="7" rx="3.5" fill="#475569" />
+            <rect x="42" y="143" width="205" height="7" rx="3.5" fill="#475569" />
+            <rect x="42" y="158" width="180" height="7" rx="3.5" fill="#475569" />
+
+            <!-- Skill Pills inside SVG -->
+            <rect x="42" y="185" width="62" height="22" rx="11" fill="#064e3b" stroke="#10b981" stroke-width="1" />
+            <text x="73" y="200" fill="#6ee7b7" font-size="10" font-family="Inter, sans-serif" text-anchor="middle" font-weight="600">Python</text>
+
+            <rect x="112" y="185" width="76" height="22" rx="11" fill="#064e3b" stroke="#10b981" stroke-width="1" />
+            <text x="150" y="200" fill="#6ee7b7" font-size="10" font-family="Inter, sans-serif" text-anchor="middle" font-weight="600">Algorithms</text>
+
+            <rect x="196" y="185" width="54" height="22" rx="11" fill="#064e3b" stroke="#10b981" stroke-width="1" />
+            <text x="223" y="200" fill="#6ee7b7" font-size="10" font-family="Inter, sans-serif" text-anchor="middle" font-weight="600">SQL</text>
+
+            <rect x="42" y="216" width="68" height="22" rx="11" fill="#450a0a" stroke="#f87171" stroke-width="1" />
+            <text x="76" y="231" fill="#fca5a5" font-size="10" font-family="Inter, sans-serif" text-anchor="middle" font-weight="600">+ Docker</text>
+
+            <rect x="118" y="216" width="78" height="22" rx="11" fill="#450a0a" stroke="#f87171" stroke-width="1" />
+            <text x="157" y="231" fill="#fca5a5" font-size="10" font-family="Inter, sans-serif" text-anchor="middle" font-weight="600">+ REST API</text>
+
+            <!-- Scan Line Effect -->
+            <line x1="25" y1="172" x2="295" y2="172" stroke="url(#accentGrad)" stroke-width="2.5" stroke-dasharray="6 4" />
+
+            <!-- Floating Score Card Overlay -->
+            <rect x="255" y="65" width="185" height="195" rx="16" fill="#0f172a" stroke="url(#accentGrad)" stroke-width="2" />
+            <text x="347" y="95" fill="#cbd5e1" font-size="11" font-family="Inter, sans-serif" text-anchor="middle" font-weight="600">ATS MATCH SCORE</text>
+            <circle cx="347" cy="148" r="36" fill="none" stroke="#1e293b" stroke-width="8" />
+            <circle cx="347" cy="148" r="36" fill="none" stroke="url(#greenGrad)" stroke-width="8" stroke-dasharray="190 226" stroke-linecap="round" transform="rotate(-90 347 148)" />
+            <text x="347" y="154" fill="#ffffff" font-size="18" font-family="Inter, sans-serif" text-anchor="middle" font-weight="800">84%</text>
+            <rect x="280" y="202" width="134" height="8" rx="4" fill="#1e293b" />
+            <rect x="280" y="202" width="110" height="8" rx="4" fill="url(#accentGrad)" />
+            <text x="347" y="232" fill="#34d399" font-size="11" font-family="Inter, sans-serif" text-anchor="middle" font-weight="600">✓ Shortlist Ready</text>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Feature Highlights Section -->
+  <section id="features" class="container section-block">
+    <div class="section-header reveal">
+      <h2>Core System Capabilities</h2>
+      <p>Built on modular object-oriented principles for accurate resume screening and feedback</p>
+    </div>
+    <div class="feature-grid">
+      <div class="feature-card reveal">
+        <div class="icon-box blue">📄</div>
+        <h3>Multi-Format Parsing</h3>
+        <p>Extracts and normalizes text cleanly from multi-page PDF documents and plain text resumes directly in-browser.</p>
+      </div>
+      <div class="feature-card reveal">
+        <div class="icon-box purple">🧠</div>
+        <h3>Hybrid NLP Scoring</h3>
+        <p>Combines weighted domain skill taxonomy matching (60%) with cosine vector similarity (40%) for balanced evaluation.</p>
+      </div>
+      <div class="feature-card reveal">
+        <div class="icon-box emerald">🎯</div>
+        <h3>Actionable Gap Insights</h3>
+        <p>Highlights matched competencies, flags missing keywords, and generates tailored recommendations to boost interview odds.</p>
+      </div>
+      <div class="feature-card reveal">
+        <div class="icon-box amber">🔒</div>
+        <h3>Zero-Server Privacy</h3>
+        <p>Candidate personally identifiable information (PII) never leaves your browser—all parsing runs securely in client memory.</p>
+      </div>
+    </div>
+  </section>
+
+
+  <div class="marquee" aria-hidden="true"><div class="marquee-track">
+    <span>Python</span><span>Java</span><span>SQL</span><span>React</span><span>Docker</span><span>AWS</span><span>Git</span><span>Machine Learning</span><span>REST API</span><span>Kubernetes</span><span>TensorFlow</span><span>CI/CD</span>
+    <span>Python</span><span>Java</span><span>SQL</span><span>React</span><span>Docker</span><span>AWS</span><span>Git</span><span>Machine Learning</span><span>REST API</span><span>Kubernetes</span><span>TensorFlow</span><span>CI/CD</span>
+  </div></div>
+
+  <div class="marquee reverse" aria-hidden="true"><div class="marquee-track">
+    <span>Teamwork</span><span>Leadership</span><span>Problem Solving</span><span>Communication</span><span>Agile</span><span>System Design</span><span>Unit Testing</span><span>Linux</span><span>Data Structures</span><span>NLP</span>
+    <span>Teamwork</span><span>Leadership</span><span>Problem Solving</span><span>Communication</span><span>Agile</span><span>System Design</span><span>Unit Testing</span><span>Linux</span><span>Data Structures</span><span>NLP</span>
+  </div></div>
+
+  <section class="container section-block">
+    <div class="counter-grid">
+      <div class="counter reveal zoom"><strong data-count="75">0</strong><b>%</b><span>of resumes are filtered by ATS before a human reads them</span></div>
+      <div class="counter reveal zoom"><strong data-count="6">0</strong><b>s</b><span>average time a recruiter spends on a first scan</span></div>
+      <div class="counter reveal zoom"><strong data-count="35">0</strong><b>+</b><span>technical skills in the built-in taxonomy</span></div>
+      <div class="counter reveal zoom"><strong data-count="0">0</strong><b>KB</b><span>of your data uploaded to any server</span></div>
+    </div>
+  </section>
+
+  <section class="container section-block split">
+    <div class="split-art reveal from-left">
+      <svg viewBox="0 0 480 360" xmlns="http://www.w3.org/2000/svg" class="scene">
+        <defs>
+          <linearGradient id="sky" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1e3a8a"/><stop offset="1" stop-color="#6d28d9"/></linearGradient>
+          <linearGradient id="screen" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0f172a"/><stop offset="1" stop-color="#1e293b"/></linearGradient>
+        </defs>
+        <rect width="480" height="360" rx="24" fill="url(#sky)"/>
+        <circle cx="400" cy="70" r="38" fill="#fbbf24" opacity=".9"/>
+        <circle cx="70" cy="60" r="60" fill="#38bdf8" opacity=".18"/>
+        <path d="M0 290 Q120 230 240 270 T480 250 V360 H0Z" fill="#0f172a" opacity=".55"/>
+        <rect x="90" y="90" width="300" height="190" rx="14" fill="url(#screen)" stroke="#94a3b8" stroke-width="3"/>
+        <rect x="60" y="280" width="360" height="16" rx="8" fill="#cbd5e1"/>
+        <rect x="112" y="112" width="110" height="10" rx="5" fill="#38bdf8"/>
+        <rect x="112" y="134" width="190" height="7" rx="3" fill="#475569"/>
+        <rect x="112" y="150" width="160" height="7" rx="3" fill="#475569"/>
+        <rect x="112" y="166" width="175" height="7" rx="3" fill="#475569"/>
+        <rect x="112" y="196" width="60" height="20" rx="10" fill="#065f46"/><rect x="180" y="196" width="72" height="20" rx="10" fill="#065f46"/><rect x="260" y="196" width="50" height="20" rx="10" fill="#7f1d1d"/>
+        <circle cx="338" cy="165" r="34" fill="none" stroke="#1e293b" stroke-width="9"/>
+        <circle cx="338" cy="165" r="34" fill="none" stroke="#34d399" stroke-width="9" stroke-linecap="round" stroke-dasharray="170 214" transform="rotate(-90 338 165)"/>
+        <text x="338" y="171" fill="#fff" font-size="16" font-weight="800" text-anchor="middle" font-family="Inter,sans-serif">80%</text>
+        <g class="bob"><rect x="30" y="120" width="92" height="40" rx="12" fill="#10b981"/><text x="76" y="145" fill="#fff" font-size="12" font-weight="700" text-anchor="middle" font-family="Inter,sans-serif">✓ Python</text></g>
+        <g class="bob d2"><rect x="365" y="215" width="96" height="40" rx="12" fill="#818cf8"/><text x="413" y="240" fill="#fff" font-size="12" font-weight="700" text-anchor="middle" font-family="Inter,sans-serif">Shortlisted</text></g>
+      </svg>
+    </div>
+    <div class="split-text reveal from-right">
+      <span class="pill-tag">🎯 Why it matters</span>
+      <h2>Beat the screening bots, then impress the humans</h2>
+      <p>Most companies use Applicant Tracking Systems to rank resumes by keyword overlap. ResumePulse mirrors that process so you can see exactly what a scanner sees.</p>
+      <ul class="check-list">
+        <li>See which required skills your resume already proves</li>
+        <li>Find the exact keywords you are missing</li>
+        <li>Get a plain-language plan to raise your score</li>
+      </ul>
+      <a href="#analyser" class="btn-primary">Check my resume</a>
+    </div>
+  </section>
+
+  <section class="container section-block">
+    <div class="section-header reveal"><h2>Resume Tips That Work</h2><p>Quick wins recruiters notice immediately</p></div>
+    <div class="tips-grid">
+      <div class="tip-card reveal t1"><span>📌</span><h4>Lead with impact</h4><p>Start bullets with action verbs and add numbers: "Cut API latency by 32%".</p></div>
+      <div class="tip-card reveal t2"><span>🧩</span><h4>Mirror the job post</h4><p>Reuse the employer's wording for tools and responsibilities where it is true.</p></div>
+      <div class="tip-card reveal t3"><span>📐</span><h4>Keep it scannable</h4><p>One page, clear headings, standard fonts. Avoid tables and text in images.</p></div>
+      <div class="tip-card reveal t4"><span>🚀</span><h4>Show projects</h4><p>Link to GitHub or live demos and name the stack, the problem and the result.</p></div>
+    </div>
+  </section>
+
+
+  <section id="gallery" class="container section-block">
+    <div class="section-header reveal"><h2>Where Great Resumes Lead</h2><p>Real workplaces, real teams: the roles your resume is opening doors to</p></div>
+    <div class="gallery">
+      <figure class="g-item g1 reveal"><img loading="lazy" src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=900&q=70" alt="Collaborate" onerror="this.remove()"><figcaption><b>Collaborate</b><span>Teams hire for how you work, not just what you know</span></figcaption></figure>
+      <figure class="g-item g2 reveal"><img loading="lazy" src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=900&q=70" alt="Build" onerror="this.remove()"><figcaption><b>Build</b><span>Projects and code prove your skills</span></figcaption></figure>
+      <figure class="g-item g3 reveal"><img loading="lazy" src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=900&q=70" alt="Interview" onerror="this.remove()"><figcaption><b>Interview</b><span>A sharp resume earns the conversation</span></figcaption></figure>
+      <figure class="g-item g4 reveal"><img loading="lazy" src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=900&q=70" alt="Learn" onerror="this.remove()"><figcaption><b>Learn</b><span>Campus to career, one keyword at a time</span></figcaption></figure>
+      <figure class="g-item g5 reveal"><img loading="lazy" src="https://images.unsplash.com/photo-1551434678-e076c223a692?auto=format&fit=crop&w=900&q=70" alt="Ship" onerror="this.remove()"><figcaption><b>Ship</b><span>Show the stack, the problem and the result</span></figcaption></figure>
+    </div>
+  </section>
+
+  <section class="photo-banner reveal" style="--bg:url('https://images.unsplash.com/photo-1517048676732-d65bc937f952?auto=format&fit=crop&w=1600&q=70')">
+    <div class="banner-inner">
+      <h2>Your next role starts with a better resume</h2>
+      <p>Find the gaps, close them, and walk into the interview ready.</p>
+      <a href="#analyser" class="btn-primary btn-lg">Analyse my resume</a>
+    </div>
+  </section>
+
+  <section class="container section-block">
+    <div class="section-header reveal"><h2>Loved by Students &amp; Job Seekers</h2><p>Sample feedback from early testers</p></div>
+    <div class="testi-grid">
+      <figure class="testi reveal"><div class="avatar a1">AK<img loading="lazy" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=120&h=120&q=70&crop=faces" alt="" onerror="this.remove()"></div><blockquote>I added the three missing skills it flagged and my match score jumped from 48% to 81%.</blockquote><figcaption>Aarav K. · CS Undergraduate</figcaption></figure>
+      <figure class="testi reveal"><div class="avatar a2">SM<img loading="lazy" src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=120&h=120&q=70&crop=faces" alt="" onerror="this.remove()"></div><blockquote>Seeing my gaps in red made it obvious what to learn before placement season.</blockquote><figcaption>Sneha M. · Final-year Student</figcaption></figure>
+      <figure class="testi reveal"><div class="avatar a3">RD<img loading="lazy" src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=120&h=120&q=70&crop=faces" alt="" onerror="this.remove()"></div><blockquote>It runs in the browser, so I was comfortable uploading my real resume.</blockquote><figcaption>Rohan D. · Junior Developer</figcaption></figure>
+    </div>
+  </section>
+
+  <!-- Main Interactive Analyser Workspace -->
+  <main id="analyser" class="container section-block">
+    <div class="section-header reveal">
+      <h2>Interactive Resume Evaluation Workspace</h2>
+      <p>Upload a resume and provide a target job description to generate an instant alignment report</p>
+    </div>
+
+    <div class="workspace-grid">
+      <!-- Upload Panel -->
+      <div class="card interactive-card reveal">
+        <div class="card-top">
+          <span class="step-badge">Step 1</span>
+          <h3>Upload Candidate Resume</h3>
+        </div>
+        <label class="upload-box" id="dropZone" for="resumeFile">
+          <div class="upload-icon">☁️</div>
+          <div class="upload-title">Drag & drop or <span>browse file</span></div>
+          <div class="upload-hint">Supports .PDF and .TXT formats (Max 5 MB)</div>
+          <div id="fileNameDisplay" class="file-status"></div>
+          <input type="file" id="resumeFile" accept=".pdf,.txt" />
+        </label>
+        <div class="card-footer-actions">
+          <button type="button" class="btn-outline" onclick="loadSampleData()">
+            ✨ Load Sample Resume & JD
+          </button>
+        </div>
+      </div>
+
+      <!-- Job Description Panel -->
+      <div class="card interactive-card reveal">
+        <div class="card-top">
+          <span class="step-badge purple-badge">Step 2</span>
+          <h3>Target Job Description</h3>
+        </div>
+        <textarea
+          id="jdInput"
+          placeholder="Paste the target job description, required technical skills, tools, and role responsibilities here..."
+        ></textarea>
+        <div class="char-counter"><span id="jdWordCount">0</span> words entered</div>
+      </div>
+    </div>
+
+    <div class="btn-row reveal">
+      <button class="btn-primary btn-lg" onclick="runAnalysis()">
+        🚀 Run AI Resume Analysis
+      </button>
+      <button class="btn-secondary btn-lg" onclick="resetForm()">
+        Reset Workspace
+      </button>
+    </div>
+
+    <div id="errorAlert" class="alert" role="alert"></div>
+
+    <!-- Results Dashboard -->
+    <div id="resultsSection" class="card results-card">
+      <div class="results-banner">
+        <div>
+          <span class="pill-tag success-pill">Analysis Complete</span>
+          <h2>Candidate Alignment Report</h2>
+        </div>
+        <button class="btn-primary" onclick="downloadReport()">⬇ Export Report (.TXT)</button>
+      </div>
+
+      <div class="score-header">
+        <div class="score-ring-wrapper">
+          <div class="score-circle" id="scoreCircle">
+            <div class="score-inner">
+              <span class="score-value" id="overallScoreText">0%</span>
+              <span class="score-sub">Overall Fit</span>
+            </div>
+          </div>
+          <div id="verdictBadge" class="verdict-badge">Evaluating...</div>
+        </div>
+
+        <div class="metrics">
+          <div class="metric-bar">
+            <div class="metric-label">
+              <span>Skill Taxonomy Alignment (60% Weight)</span>
+              <span id="skillScoreText">0%</span>
+            </div>
+            <div class="bar-bg"><div class="bar-fill blue-fill" id="skillBar"></div></div>
+          </div>
+
+          <div class="metric-bar">
+            <div class="metric-label">
+              <span>Semantic & Contextual Similarity (40% Weight)</span>
+              <span id="simScoreText">0%</span>
+            </div>
+            <div class="bar-bg"><div class="bar-fill purple-fill" id="simBar"></div></div>
+          </div>
+
+          <div class="mini-stats-row">
+            <div class="mini-stat">
+              <span class="mini-label">Resume Words</span>
+              <strong id="resumeWordStat">0</strong>
+            </div>
+            <div class="mini-stat">
+              <span class="mini-label">Matched Skills</span>
+              <strong id="matchedCountStat" class="text-green">0</strong>
+            </div>
+            <div class="mini-stat">
+              <span class="mini-label">Skill Gaps</span>
+              <strong id="missingCountStat" class="text-red">0</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="skills-comparison-grid">
+        <div class="skill-panel match-panel">
+          <h3>✅ Matched Competencies</h3>
+          <div class="tags" id="matchedSkillsContainer"></div>
+        </div>
+        <div class="skill-panel miss-panel">
+          <h3>⚠️ Missing / Recommended Skills</h3>
+          <div class="tags" id="missingSkillsContainer"></div>
+        </div>
+      </div>
+
+      <div class="tips-section">
+        <h3>💡 Actionable Improvement Recommendations</h3>
+        <ul class="tips-list" id="recommendationsList"></ul>
+      </div>
+    </div>
+  </main>
+
+  <!-- How It Works / Pipeline Info Section -->
+  <section id="architecture" class="container section-block">
+    <div class="section-header reveal">
+      <h2>4-Stage Evaluation Pipeline</h2>
+      <p>Structured software engineering workflow behind every resume scan</p>
+    </div>
+    <div class="pipeline-grid">
+      <div class="pipeline-step reveal">
+        <span class="step-num">01</span>
+        <h4>Validation & Ingestion</h4>
+        <p>Verifies MIME type, enforces 5 MB file ceiling, and guards against empty or unreadable inputs.</p>
+      </div>
+      <div class="pipeline-step reveal">
+        <span class="step-num">02</span>
+        <h4>Text Extraction</h4>
+        <p>Extracts multi-page text streams via PDF.js and strips extraneous whitespace and formatting noise.</p>
+      </div>
+      <div class="pipeline-step reveal">
+        <span class="step-num">03</span>
+        <h4>Vector & Skill Scoring</h4>
+        <p>Tokenizes non-stopword terms for cosine similarity and matches regex boundaries against the skill taxonomy.</p>
+      </div>
+      <div class="pipeline-step reveal">
+        <span class="step-num">04</span>
+        <h4>Diagnostic Reporting</h4>
+        <p>Synthesizes weighted scores, skill gap badges, and exportable improvement tips.</p>
+      </div>
+    </div>
+  </section>
+
+
+  <section class="container section-block faq">
+    <div class="section-header reveal"><h2>Frequently Asked Questions</h2></div>
+    <div class="faq-item reveal"><button class="faq-q">Is my resume uploaded anywhere?<i>+</i></button><div class="faq-a"><p>No. Text is extracted and scored in your browser, and nothing is sent to a server.</p></div></div>
+    <div class="faq-item reveal"><button class="faq-q">How is the score calculated?<i>+</i></button><div class="faq-a"><p>60% comes from skills in the job description that appear in your resume. 40% comes from cosine similarity between the two texts.</p></div></div>
+    <div class="faq-item reveal"><button class="faq-q">Why can't it read my PDF?<i>+</i></button><div class="faq-a"><p>Scanned or image-only PDFs have no text to extract. Export a text-based PDF or upload a .txt file.</p></div></div>
+  </section>
+
+  <section class="container section-block">
+    <div class="cta-band reveal zoom">
+      <h2>Ready to see your match score?</h2>
+      <p>It takes under a minute and costs nothing.</p>
+      <a href="#analyser" class="btn-primary btn-lg">Analyse my resume</a>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <p>AI Resume Analyser • Software Development Fundamentals (CSC203B) • Built with HTML5, CSS3 & Vanilla ES6+</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
